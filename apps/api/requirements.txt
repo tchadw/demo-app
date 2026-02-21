@@ -1,0 +1,13 @@
+django>=5.1,<5.2
+djangorestframework>=3.15,<4
+django-cors-headers>=4.6,<5
+psycopg2-binary>=2.9,<3
+requests>=2.32,<3
+python-dotenv>=1.1,<2
+gunicorn>=23,<24
+
+# Testing
+pytest>=8.0,<9
+pytest-django>=4.9,<5
+pytest-mock>=3.14,<4
+responses>=0.25,<1

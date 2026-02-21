@@ -1,0 +1,40 @@
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+
+# pytest
+.pytest_cache/
+
+# Coverage
+.coverage
+.coverage.*
+htmlcov/
+
+# SQLite
+db.sqlite3
+db.sqlite3-journal
+
+# Distribution / packaging
+*.egg-info/
+*.egg
+dist/
+build/
+
+# Django
+staticfiles/
+
+# mypy
+.mypy_cache/
+
+# macOS
+.DS_Store

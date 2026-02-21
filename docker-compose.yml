@@ -1,0 +1,27 @@
+# ---------------------------------------------------------------------------
+# Local development & test services
+#
+# Start with:  docker compose up -d
+# Stop with:   docker compose down
+# Reset data:  docker compose down -v   (removes the persistent volume)
+# ---------------------------------------------------------------------------
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: app_dev
+    ports:
+      - "5433:5432"   # 5433 on host avoids conflicts with any local Postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

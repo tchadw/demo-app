@@ -1,0 +1,11 @@
+---
+alwaysApply: true
+---
+
+- Use named exports only. Never use `export default`.
+- React components must be declared as `export const ComponentName = (): JSX.Element => { ... }`.
+- Do not generate `function ComponentName()` for React components.
+- Prefer early returns instead of `else`.
+- Prefer `const` over `let`. Avoid `let` unless necessary.
+- Avoid `forEach`; prefer `map`, `filter`, `reduce`, or `for...of` only when needed.
+- TypeScript: always type public component props and exported functions.
