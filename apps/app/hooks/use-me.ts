@@ -26,8 +26,8 @@ export const useMe = (): UseQueryResult<Account> => {
 
   return useQuery<Account>({
     queryKey: ["me"],
-    queryFn: async () => {
-      const res = await api.get("/api/me");
+    queryFn: async ({ signal }) => {
+      const res = await api.get("/api/me", { signal });
       if (!res.ok) {
         throw new Error(`GET /api/me failed: ${res.status}`);
       }

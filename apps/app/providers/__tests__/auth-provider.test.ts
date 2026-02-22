@@ -7,6 +7,7 @@
 
 import { renderHook, act } from "@testing-library/react-native";
 import type { PropsWithChildren, JSX } from "react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AuthProvider, useAuth } from "../auth-provider";
 import { supabase } from "@/lib/supabase";
 
@@ -25,8 +26,12 @@ const mockOnAuthStateChange =
 // ---------------------------------------------------------------------------
 
 const renderAuthHook = () => {
+  const queryClient = new QueryClient();
   const wrapper = ({ children }: PropsWithChildren): JSX.Element =>
-    AuthProvider({ children }) as JSX.Element;
+    QueryClientProvider({
+      client: queryClient,
+      children: AuthProvider({ children }),
+    }) as JSX.Element;
 
   return renderHook(() => useAuth(), { wrapper });
 };
