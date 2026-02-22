@@ -20,9 +20,15 @@ type RequestOptions = Omit<RequestInit, "headers"> & {
   headers?: Record<string, string>;
 };
 
+const DEFAULT_TIMEOUT_MS = 15_000;
+
 /**
  * Fetch wrapper that automatically injects the Supabase JWT into the
  * Authorization header so Django can authenticate the request.
+ *
+ * Includes a default 15-second timeout so requests never hang
+ * indefinitely (e.g. when the API server is slow validating tokens
+ * against Supabase).
  */
 async function authFetch(
   path: string,
@@ -37,8 +43,26 @@ async function authFetch(
     headers["Authorization"] = `Bearer ${_accessToken}`;
   }
 
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
+
+  const callerSignal = options.signal;
+  if (callerSignal) {
+    if (callerSignal.aborted) {
+      controller.abort();
+    } else {
+      callerSignal.addEventListener("abort", () => controller.abort(), {
+        once: true,
+      });
+    }
+  }
+
   const url = `${API_BASE_URL}${path}`;
-  return fetch(url, { ...options, headers });
+  try {
+    return await fetch(url, { ...options, headers, signal: controller.signal });
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 // ---------------------------------------------------------------------------

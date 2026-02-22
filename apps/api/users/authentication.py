@@ -59,15 +59,19 @@ class SupabaseTokenAuthentication(BaseAuthentication):
 
         token = auth_header[len(self.keyword) + 1 :]
 
-        # Ask Supabase to validate the token
-        resp = requests.get(
-            f"{settings.SUPABASE_URL}/auth/v1/user",
-            headers={
-                "Authorization": f"Bearer {token}",
-                "apikey": settings.SUPABASE_SERVICE_ROLE_KEY,
-            },
-            timeout=10,
-        )
+        try:
+            resp = requests.get(
+                f"{settings.SUPABASE_URL}/auth/v1/user",
+                headers={
+                    "Authorization": f"Bearer {token}",
+                    "apikey": settings.SUPABASE_SERVICE_ROLE_KEY,
+                },
+                timeout=5,
+            )
+        except requests.exceptions.RequestException as exc:
+            raise AuthenticationFailed(
+                "Unable to validate token with Supabase."
+            ) from exc
 
         if resp.status_code != 200:
             raise AuthenticationFailed("Invalid or expired Supabase token.")

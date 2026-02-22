@@ -10,6 +10,7 @@ import {
 import { Platform } from "react-native";
 import * as Linking from "expo-linking";
 import type { Session, User } from "@supabase/supabase-js";
+import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/lib/supabase";
 import { setAccessToken } from "@/lib/api";
 import {
@@ -57,6 +58,7 @@ const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 // ---------------------------------------------------------------------------
 
 export const AuthProvider = ({ children }: PropsWithChildren): JSX.Element => {
+  const queryClient = useQueryClient();
   const [session, setSession] = useState<Session | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [pendingEmail, setPendingEmail] = useState<string | null>(null);
@@ -144,8 +146,9 @@ export const AuthProvider = ({ children }: PropsWithChildren): JSX.Element => {
   }, []);
 
   const signOut = useCallback(async () => {
+    queryClient.clear();
     await supabase.auth.signOut();
-  }, []);
+  }, [queryClient]);
 
   return (
     <AuthContext.Provider
